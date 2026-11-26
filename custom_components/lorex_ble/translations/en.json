@@ -1,0 +1,63 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Add a Lorex sensor",
+        "description": "The surest way is to let Home Assistant listen while you trigger the sensor you want to add.",
+        "menu_options": {
+          "identify": "Identify it by triggering it (recommended)",
+          "pick": "Pick from sensors already heard"
+        }
+      },
+      "bluetooth_menu": {
+        "title": "Lorex sensor {address} found",
+        "description": "Make sure this is the sensor you think it is: choose identify, then open/close it or wave at it.",
+        "menu_options": {
+          "identify": "Identify it by triggering it (recommended)",
+          "confirm": "Add it without checking"
+        }
+      },
+      "pick": {
+        "title": "Pick a Lorex sensor",
+        "description": "Sensors one of your Bluetooth adapters or proxies has heard.",
+        "data": {
+          "address": "Sensor"
+        }
+      },
+      "confirm": {
+        "title": "Add Lorex sensor {address}",
+        "description": "Heard: **{heard}**\nType: **{detected}**\nSerial: {serial}",
+        "data": {
+          "name": "Name",
+          "kind": "Type"
+        }
+      }
+    },
+    "progress": {
+      "wait_trigger": "Listening for {timeout} seconds. Now **open or close the door sensor**, or **wave at the motion sensor**. Only the first Lorex sensor that is not already added is picked up, so trigger just the one you want.\n\nAlternatively, put the sensor in pairing mode; this also records its serial number.",
+      "wait_trigger_one": "Listening for {timeout} seconds for sensor {address}. Now **open or close it**, or **wave at it**."
+    },
+    "abort": {
+      "already_configured": "This sensor is already set up.",
+      "no_devices_found": "No Lorex sensors heard yet. Open/close or trigger a sensor near a Bluetooth proxy, then try again.",
+      "not_heard": "No new Lorex sensor reacted in {timeout} seconds. Move closer to a Bluetooth proxy and try again. Sensors that are already added are ignored."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Motion sensor",
+        "data": {
+          "motion_timeout": "Seconds to stay on after the last motion"
+        },
+        "data_description": {
+          "motion_timeout": "The sensor re-triggers about every 5 seconds while it sees movement and never sends a 'clear' event."
+        }
+      }
+    },
+    "abort": {
+      "no_options": "Door/window sensors have no options."
+    }
+  }
+}

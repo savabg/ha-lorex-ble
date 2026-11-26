@@ -1,0 +1,23 @@
+{
+  "domain": "lorex_ble",
+  "name": "Lorex BLE Sensors",
+  "bluetooth": [
+    {
+      "manufacturer_id": 17480,
+      "connectable": false
+    }
+  ],
+  "codeowners": [
+    "@savabg"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "bluetooth_adapters"
+  ],
+  "documentation": "https://github.com/savabg/ha-lorex-ble",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/savabg/ha-lorex-ble/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
